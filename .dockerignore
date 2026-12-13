@@ -1,0 +1,23 @@
+# 1. Local virtual environments
+vision_service/.venv/
+.venv/
+
+# 2. Local IDE and Git
+.vscode/
+.git/
+.gitignore
+
+# 3. Heavy testing media and data
+vision_service/test_videos/
+test_videos/
+data/*.sqlite
+exports/
+
+# 4. Logs and Cache
+__pycache__/
+*.log
+logs/
+
+# 5. Model weights (Ignore all, then explicitly allow ONLY the one you use)
+vision_service/*.pt
+!vision_service/yolo26s.pt  # <--- Change this to whichever model you actually run

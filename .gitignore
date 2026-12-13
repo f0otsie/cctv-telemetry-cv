@@ -1,0 +1,47 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python environment/cache
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# YOLO / ML generated files
+*.pt
+*.onnx
+*.engine
+
+# Local test videos
+vision_service/test_videos/
+
+# Database
+data/*.sqlite
+data/*.sqlite-*
+
+# Runtime output
+exports/
+logs/*.log
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+# Runtime state, logs & local IDE settings
+data/*.json
+data/*.db
+data/*.db-*
+data/*.csv
+*.log
+*.mp4
+.vscode/
+data/*.json
+data/*.db
+data/*.db-*
+data/*.csv
+*.log
+*.mp4
+.vscode/

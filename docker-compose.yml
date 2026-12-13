@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: retail_mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: always
+
+  r-backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile.R
+    container_name: retail_r_backend
+    volumes:
+      - ./data:/app/data          # Maps your physical SQLite folder to the container so data is permanently saved
+    depends_on:
+      - mqtt-broker
+    restart: always
+
+  python-vision:
+    build: 
+      context: ./vision_service
+      dockerfile: Dockerfile
+    container_name: retail_python_vision
+    env_file:
+      - .env
+    volumes:
+      - ./vision_service/test_videos:/app/test_videos
+    command: >
+      python -m main.run 
+      --video "${CAMERA_RTSP_URL}" 
+      --mqtt-broker "mqtt-broker" 
+      --id-prefix "CAM01" 
+      --batch-interval 300 
+      --roi "0, 0, 1920, 1080" 
+      --exclude-roi "0, 0, 10, 10" 
+      --spot "500, 500, 800, 800"
+    depends_on:
+      - mqtt-broker
+      - r-backend
+    restart: always
